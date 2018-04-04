@@ -1,6 +1,6 @@
 # Introduction
 
-Adding notifications to Scribe config is very easy and requires very little code to implement.
+Adding notifications to Scribe entity config is very easy and requires very little code to implement.
 You can add as many notifications as you like to Scribe configs for each context and mode as you see fit.
 The configurations applied to the Scribe configs use the same extendable config structure as normal Scribe configs.
 
@@ -22,7 +22,11 @@ Whether or not the block is enabled.
 
 ### notification (Notification)
 
-This is the actual notification that will be sent. The rest of the block relates to the settings that will be set on the notification.
+This is the actual notification that will be sent. The rest of the block relates to the settings that will be set on the notification. Remember that you are instantiating a notification here, and if you are using a Raven generic notification you should also pass it to the current Entity. Like so:
+
+```
+new EmailVerificationNotification($this)
+```
 
 ### settings (Optional, Array)
 
@@ -147,4 +151,21 @@ $config = [
         ]
     ],
 ];
+```
+
+# Simple working example
+
+```
+'notifications'=>[ // A list of arbitrary key names with the actual notifications that will be sent
+                        'emailVerification'=>[
+                            'notification'=>new EmailVerificationNotification($this),
+                            'via'=>[
+                                'mail'=>[
+                                    'to'=>ArrayExpressionBuilder::closure(function () {
+                                        return $this->getEmail();
+                                    })
+                                ]
+                            ]
+                        ]
+                    ]
 ```
