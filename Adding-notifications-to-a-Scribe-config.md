@@ -157,15 +157,15 @@ $config = [
 
 ```
 'notifications'=>[ // A list of arbitrary key names with the actual notifications that will be sent
-                        'emailVerification'=>[
-                            'notification'=>new EmailVerificationNotification($this),
-                            'via'=>[
-                                'mail'=>[
-                                    'to'=>ArrayExpressionBuilder::closure(function () {
-                                        return $this->getEmail();
-                                    })
-                                ]
-                            ]
-                        ]
-                    ]
+	'emailVerification'=>[
+		'notification'=>new EmailVerificationNotification($this),
+		'via'=>[
+			'mail'=>[
+				'to'=>ArrayExpressionBuilder::closure(function () {
+					return $this->getEmail();
+				})
+			]
+		]
+	]
+]
 ```
