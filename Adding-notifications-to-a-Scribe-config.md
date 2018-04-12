@@ -4,6 +4,17 @@ Adding notifications to Scribe entity config is very easy and requires very litt
 You can add as many notifications as you like to Scribe configs for each context and mode as you see fit.
 The configurations applied to the Scribe configs use the same extendable config structure as normal Scribe configs.
 
+# Adding capabilities to an entity
+
+In order to add the functionality to an entity, you need to add a trait and an interface to the entity.
+
+```
+implements NotifiableEntityContract
+```
+
+```
+use NotifiableTrait
+```
 # Adding a notifications configuration to a Scribe config
 
 ## Where to put the block
