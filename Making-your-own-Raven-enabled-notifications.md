@@ -6,9 +6,9 @@ These notifications will take all their via information from the Raven sections 
 
 You still, however, will likely need to add view logic for your notifications (such as the text content of your emails).
 
-These notifications provide several methods you can extend in your class to easily add view logic to each of the notifications.
+These kinds of notifications provide several methods you can extend in your class to easily add view logic to each of the notifications.
 
-Additionally, you can override any other methods you like in the class to provide your own, more traditional Laravel notification functionality as needed.
+Additionally, you can override any other methods you like in the class to provide your own, more traditional (or less so) Laravel notification functionality as needed.
 
 # Methods you can override to add view logic to the notification.
 
